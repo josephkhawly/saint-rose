@@ -227,6 +227,10 @@ export interface StaffMember {
    * Instagram handle without the @
    */
   instagram?: string | null;
+  /**
+   * Full website URL (e.g. https://www.example.com)
+   */
+  website?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -724,6 +728,7 @@ export interface StaffMemberSelect<T extends boolean = true> {
   photoSmall?: T;
   role?: T;
   instagram?: T;
+  website?: T;
   updatedAt?: T;
   createdAt?: T;
 }

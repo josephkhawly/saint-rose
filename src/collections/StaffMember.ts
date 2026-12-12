@@ -42,6 +42,25 @@ export const StaffMember: CollectionConfig = {
         description: 'Instagram handle without the @',
       },
     },
+    {
+      name: 'website',
+      type: 'text',
+      admin: {
+        description: 'Full website URL (e.g. https://www.example.com)',
+      },
+      validate: (value: null | string | undefined) => {
+        if (!value) return true
+        try {
+          const url = new URL(value)
+          if (url.protocol === 'http:' || url.protocol === 'https:') {
+            return true
+          }
+          return 'Please enter a valid http:// or https:// URL'
+        } catch {
+          return 'Please enter a valid URL including https://'
+        }
+      },
+    },
   ],
   hooks: {
     afterChange: [revalidateStaff],

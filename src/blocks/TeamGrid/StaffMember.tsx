@@ -2,6 +2,17 @@ import Image from 'next/image'
 import { StaffMember } from '@/payload-types'
 import Link from 'next/link'
 
+function formatWebsiteLabel(website: string): string {
+  try {
+    const { host, pathname } = new URL(website)
+    const cleanHost = host.replace(/^www\./, '')
+    const cleanPath = pathname.replace(/\/+$/, '')
+    return `${cleanHost}${cleanPath}`
+  } catch {
+    return website
+  }
+}
+
 function StaffCard({
   index,
   staffMemberData,
@@ -9,7 +20,7 @@ function StaffCard({
   index: number
   staffMemberData: StaffMember
 }) {
-  const { name, role, photoSmall, instagram } = staffMemberData
+  const { name, role, photoSmall, instagram, website } = staffMemberData
   const photo =
     photoSmall && typeof photoSmall !== 'number' ? photoSmall : null
 
@@ -31,15 +42,29 @@ function StaffCard({
       />
       <h3 className='mt-2 text-lg font-marist uppercase'>{name}</h3>
       <p className='text-base/5 italic'>{role}</p>
-      {instagram && (
-        <Link
-          href={`https://www.instagram.com/${instagram}`}
-          target='_blank'
-          rel='noreferrer'
-          className='mt-4 text-base/10 hover:text-rose transition-colors duration-300'
-        >
-          @{instagram}
-        </Link>
+      {(instagram || website) && (
+        <div className='mt-3 flex flex-col items-start gap-0.5'>
+          {instagram && (
+            <Link
+              href={`https://www.instagram.com/${instagram}`}
+              target='_blank'
+              rel='noreferrer'
+              className='text-base/6 hover:text-rose transition-colors duration-300'
+            >
+              @{instagram}
+            </Link>
+          )}
+          {website && (
+            <Link
+              href={website}
+              target='_blank'
+              rel='noreferrer'
+              className='text-base/6 hover:text-rose transition-colors duration-300'
+            >
+              {formatWebsiteLabel(website)}
+            </Link>
+          )}
+        </div>
       )}
     </li>
   )
