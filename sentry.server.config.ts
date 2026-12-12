@@ -20,7 +20,7 @@ Sentry.init({
     queues: false,
     httpBodies: [],
     httpHeaders: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
-    cookies: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+    cookies: false,
     urlQueryParams: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
   },
 });
