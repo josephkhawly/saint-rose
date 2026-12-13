@@ -16,6 +16,7 @@ initBotId({
 
 Sentry.init({
   dsn: "https://6389d8f180f2d13d3291839831b9baf3@o4512301974421504.ingest.us.sentry.io/4512303228190720",
+  enabled: process.env.NODE_ENV === "production",
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 1,
@@ -27,6 +28,8 @@ Sentry.init({
 
   // Define how likely Replay events are sampled when an error occurs.
   replaysOnErrorSampleRate: 1.0,
+
+  integrations: [Sentry.replayIntegration()],
 
   // Turns off collection of data that could identify users. Adjust per category:
   // https://docs.sentry.io/platforms/javascript/configuration/options/#dataCollection
