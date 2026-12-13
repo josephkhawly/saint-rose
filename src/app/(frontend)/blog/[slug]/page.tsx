@@ -1,6 +1,7 @@
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { getBlogMetadata, getBlogPost } from '@/lib/helpers'
 import { RichText } from '@payloadcms/richtext-lexical/react'
+import * as Sentry from '@sentry/nextjs'
 import { draftMode } from 'next/headers'
 import { getPayload } from 'payload'
 import config from '@payload-config'
@@ -36,6 +37,7 @@ export async function generateStaticParams() {
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { isEnabled: draft } = await draftMode()
+  Sentry.setTag('draftMode', draft)
   const { slug } = await params
   const blogPost = await getBlogPost({ slug })
 

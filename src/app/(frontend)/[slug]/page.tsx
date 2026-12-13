@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import config from '@payload-config'
+import * as Sentry from '@sentry/nextjs'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { draftMode } from 'next/headers'
 
@@ -43,6 +44,7 @@ type Args = {
 
 export default async function Page({ params }: Args) {
   const { isEnabled: draft } = await draftMode()
+  Sentry.setTag('draftMode', draft)
   const { slug = 'home' } = (await params) ?? {}
 
   const page: RequiredDataFromCollectionSlug<'pages'> | null = await queryPageBySlug({
