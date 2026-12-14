@@ -13,6 +13,11 @@ import { notFound } from 'next/navigation'
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const blogPost = await getBlogMetadata({ slug })
+
+  if (!blogPost) {
+    return notFound()
+  }
+
   return {
     title: `${blogPost.title} | Blog | Saint Rose`,
   }
