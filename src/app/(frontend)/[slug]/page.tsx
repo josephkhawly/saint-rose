@@ -81,5 +81,9 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
     slug,
   })
 
+  if (!page) {
+    return notFound()
+  }
+
   return generateMeta({ doc: page })
 }
