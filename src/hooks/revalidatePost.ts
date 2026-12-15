@@ -20,7 +20,6 @@ export const revalidatePost: CollectionAfterChangeHook<BlogPost> = ({
       revalidatePath('/sitemap.xml')
     }
 
-    // If the post was previously published, we need to revalidate the old path
     if (previousDoc._status === 'published' && doc._status !== 'published') {
       const oldPath = `/blog/${previousDoc.slug}`
 

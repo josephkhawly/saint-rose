@@ -1,19 +1,14 @@
-// import { ServiceList } from './ServiceList'
 import { getServices } from '@/lib/helpers'
 import type { ServiceMenu, ServicesBlock } from '@/payload-types'
-import Image, { StaticImageData } from 'next/image'
 
 interface ServiceTableProps {
   title: string
   services: ServiceMenu['services']
-  align?: 'left' | 'right'
-  imageSrc?: StaticImageData | string
 }
 
 function ServiceTableTwoColumn({
   title,
   services,
-  imageSrc,
 }: ServiceTableProps) {
   return (
     <section className={`px-4 py-12 md:px-8`}>
@@ -22,18 +17,6 @@ function ServiceTableTwoColumn({
           <div className='md:col-span-5 mb-12 md:mb-0'>
             <div className="sticky top-40">
               <h2 className='text-3xl tracking-wide md:text-4xl uppercase mb-8'>{title}</h2>
-              {imageSrc && (
-                <div className="w-full aspect-square overflow-hidden mb-8">
-                  <Image
-                    className="w-full h-full object-cover"
-                    width={500}
-                    height={500}
-                    alt={title}
-                    src={imageSrc}
-                    placeholder='blur'
-                  />
-                </div>
-              )}
             </div>
           </div>
 

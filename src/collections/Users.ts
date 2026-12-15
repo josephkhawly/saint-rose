@@ -7,8 +7,5 @@ export const Users: CollectionConfig = {
     hideAPIURL: process.env.NODE_ENV === 'production',
   },
   auth: true,
-  fields: [
-    // Email added by default
-    // Add more fields as needed
-  ],
+  fields: [],
 }

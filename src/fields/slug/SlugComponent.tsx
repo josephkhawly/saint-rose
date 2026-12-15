@@ -29,13 +29,10 @@ export const SlugComponent: React.FC<SlugComponentProps> = ({
 
   const { dispatchFields } = useForm()
 
-  // The value of the checkbox
-  // We're using separate useFormFields to minimise re-renders
   const checkboxValue = useFormFields(([fields]) => {
     return fields[checkboxFieldPath]?.value as string
   })
 
-  // The value of the field we're listening to for the slug
   const targetFieldValue = useFormFields(([fields]) => {
     return fields[fieldToUse]?.value as string
   })

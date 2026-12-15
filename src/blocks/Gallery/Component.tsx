@@ -12,23 +12,21 @@ function hasImage(item: GalleryItem): item is GalleryItem & { media: GalleryImag
   )
 }
 
-export async function Gallery({ imagePosition, items, orientation, title }: GalleryBlock) {
+export function Gallery({ imagePosition, items, orientation, title }: GalleryBlock) {
   const images = items.filter(hasImage)
 
   if (images.length === 0) {
     return null
   }
 
-  const carouselItems = await Promise.all(
-    images.map<Promise<GalleryCarouselItem>>(async ({ id, media }, index) => ({
-      alt: media.alt ?? '',
-      blurDataURL: media.blurDataURL ?? undefined,
-      height: media.height || 1,
-      id: id ?? `${media.id}-${index}`,
-      src: media.url,
-      width: media.width || 1,
-    })),
-  )
+  const carouselItems: GalleryCarouselItem[] = images.map(({ id, media }, index) => ({
+    alt: media.alt ?? '',
+    blurDataURL: media.blurDataURL ?? undefined,
+    height: media.height || 1,
+    id: id ?? `${media.id}-${index}`,
+    src: media.url,
+    width: media.width || 1,
+  }))
 
   return (
     <GalleryCarousel

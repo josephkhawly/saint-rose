@@ -1,12 +1,3 @@
-/**
- * Converts a given integer to its Roman numeral representation.
- *
- *
- * Valid for numbers in the range 1–3999.
- *
- * @param num - The integer to convert to Roman numerals
- * @returns A string representing the Roman numeral
- */
 export function toRoman(num: number): string {
   if (num <= 0 || num >= 4000 || !Number.isInteger(num)) {
     throw new Error('Input must be an integer between 1 and 3999.')

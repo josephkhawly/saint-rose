@@ -2,9 +2,9 @@ import type { Field, GroupField } from 'payload'
 
 import deepMerge from '@/utils/deepMerge'
 
-type LinkType = (options?: { disableLabel?: boolean; overrides?: Partial<GroupField> }) => Field
+type LinkType = (options?: { overrides?: Partial<GroupField> }) => Field
 
-export const link: LinkType = ({ disableLabel = false, overrides = {} } = {}) => {
+export const link: LinkType = ({ overrides = {} } = {}) => {
   const linkResult: GroupField = {
     name: 'link',
     type: 'group',
@@ -72,33 +72,21 @@ export const link: LinkType = ({ disableLabel = false, overrides = {} } = {}) =>
     },
   ]
 
-  if (!disableLabel) {
-    linkTypes.map((linkType) => ({
-      ...linkType,
-      admin: {
-        ...linkType.admin,
-        width: '50%',
-      },
-    }))
-
-    linkResult.fields.push({
-      type: 'row',
-      fields: [
-        ...linkTypes,
-        {
-          name: 'label',
-          type: 'text',
-          admin: {
-            width: '50%',
-          },
-          label: 'Label',
-          required: true,
+  linkResult.fields.push({
+    type: 'row',
+    fields: [
+      ...linkTypes,
+      {
+        name: 'label',
+        type: 'text',
+        admin: {
+          width: '50%',
         },
-      ],
-    })
-  } else {
-    linkResult.fields = [...linkResult.fields, ...linkTypes]
-  }
+        label: 'Label',
+        required: true,
+      },
+    ],
+  })
 
   return deepMerge(linkResult, overrides)
 }

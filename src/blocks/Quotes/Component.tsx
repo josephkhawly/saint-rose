@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { toRoman } from '@/lib/toRoman'
 
-const Quotes = ({ quotes }) => {
+export const Quotes = ({ quotes }) => {
   const [current, setCurrent] = useState(0)
 
   const handleNext = () => {
@@ -27,7 +27,7 @@ const Quotes = ({ quotes }) => {
   return (
     <section className='py-12 md:py-36'>
       <div className='max-w-4xl mr-auto px-10'>
-        <div className='text-lg text-dark-chocolate font-caslon'>
+        <div className='text-lg text-dark-chocolate'>
           {toRoman(current + 1)}/{toRoman(quotes.length)}
         </div>
         <blockquote className='md:text-4xl text-xl mb-4 text-balance'>
@@ -46,5 +46,3 @@ const Quotes = ({ quotes }) => {
     </section>
   )
 }
-
-export default Quotes
