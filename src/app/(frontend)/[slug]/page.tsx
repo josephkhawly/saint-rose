@@ -45,7 +45,11 @@ type Args = {
 export default async function Page({ params }: Args) {
   const { isEnabled: draft } = await draftMode()
   Sentry.setTag('draftMode', draft)
-  const { slug = 'home' } = (await params) ?? {}
+  const { slug: requestedSlug } = (await params) ?? {}
+  if (requestedSlug === 'home') {
+    return notFound()
+  }
+  const slug = requestedSlug ?? 'home'
 
   const page: RequiredDataFromCollectionSlug<'pages'> | null = await queryPageBySlug({
     slug,
@@ -76,7 +80,11 @@ export default async function Page({ params }: Args) {
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
-  const { slug = 'home' } = (await params) ?? {}
+  const { slug: requestedSlug } = (await params) ?? {}
+  if (requestedSlug === 'home') {
+    return notFound()
+  }
+  const slug = requestedSlug ?? 'home'
   const page = await queryPageBySlug({
     slug,
   })
