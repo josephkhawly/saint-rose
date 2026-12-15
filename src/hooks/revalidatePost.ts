@@ -16,6 +16,7 @@ export const revalidatePost: CollectionAfterChangeHook<BlogPost> = ({
       payload.logger.info(`Revalidating post at path: ${path}`)
 
       revalidatePath(path)
+      revalidatePath('/blog')
       revalidatePath('/sitemap.xml')
     }
 
@@ -26,6 +27,7 @@ export const revalidatePost: CollectionAfterChangeHook<BlogPost> = ({
       payload.logger.info(`Revalidating old post at path: ${oldPath}`)
 
       revalidatePath(oldPath)
+      revalidatePath('/blog')
       revalidatePath('/sitemap.xml')
     }
   }
@@ -40,6 +42,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<BlogPost> = ({
     const path = `/blog/${doc?.slug}`
 
     revalidatePath(path)
+    revalidatePath('/blog')
     revalidatePath('/sitemap.xml')
   }
 
