@@ -10,7 +10,7 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { queryPageBySlug } from '@/lib/helpers'
 import { IntroText } from '@/components/IntroText'
 import { generateMeta } from '@/utils/generateMeta'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config })
@@ -45,7 +45,11 @@ type Args = {
 export default async function Page({ params }: Args) {
   const { isEnabled: draft } = await draftMode()
   Sentry.setTag('draftMode', draft)
-  const { slug = 'home' } = (await params) ?? {}
+  const { slug: requestedSlug } = (await params) ?? {}
+  if (requestedSlug === 'home') {
+    permanentRedirect('/')
+  }
+  const slug = requestedSlug ?? 'home'
 
   const page: RequiredDataFromCollectionSlug<'pages'> | null = await queryPageBySlug({
     slug,
