@@ -65,5 +65,6 @@ export const ServiceMenu: CollectionConfig = {
   ],
   hooks: {
     afterChange: [revalidateServices],
+    afterDelete: [revalidateServices],
   },
 }

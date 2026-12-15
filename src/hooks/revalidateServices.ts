@@ -1,8 +1,8 @@
-import type { CollectionAfterChangeHook } from 'payload'
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
 import { revalidateTag } from 'next/cache'
 
-export const revalidateServices: CollectionAfterChangeHook = ({
+export const revalidateServices: CollectionAfterChangeHook & CollectionAfterDeleteHook = ({
   doc,
   req: { payload, context },
 }) => {
