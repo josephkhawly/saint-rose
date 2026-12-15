@@ -2,11 +2,7 @@ import Image from 'next/image'
 import type { DefaultNodeTypes, SerializedUploadNode } from '@payloadcms/richtext-lexical'
 import { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 
-type NodeTypes = DefaultNodeTypes
-
-const CustomUploadComponent: React.FC<{
-  node: SerializedUploadNode
-}> = async ({ node }) => {
+function CustomUploadComponent({ node }: { node: SerializedUploadNode }) {
   if (node.relationTo === 'media') {
     const uploadDoc = node.value
     if (typeof uploadDoc !== 'object') {
@@ -32,7 +28,7 @@ const CustomUploadComponent: React.FC<{
   return null
 }
 
-export const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) => ({
+export const jsxConverters: JSXConvertersFunction<DefaultNodeTypes> = ({ defaultConverters }) => ({
   ...defaultConverters,
   upload: ({ node }) => {
     return <CustomUploadComponent node={node} />

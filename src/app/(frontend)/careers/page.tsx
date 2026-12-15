@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import ApplyForm from '@/components/ApplyForm'
+import { ApplyForm } from '@/components/ApplyForm'
 
 export const metadata: Metadata = {
   title: 'Careers | Saint Rose',
@@ -9,7 +9,7 @@ export default function Careers() {
   return (
     <article>
       <section className='w-full px-6 py-32 md:py-40 lg:py-48'>
-        <h1 className='font-caslon text-xl uppercase'>Careers</h1>
+        <h1 className='text-xl uppercase'>Careers</h1>
         <p className='max-w-2xl text-xl md:text-3xl text-pretty mt-4'>
           Thank you so much for your interest in Saint Rose. Please fill out the following form.
         </p>

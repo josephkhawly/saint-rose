@@ -2,9 +2,8 @@
 
 import config from '@payload-config'
 import { checkBotId } from 'botid/server'
-import { revalidatePath } from 'next/cache'
 import { getPayload } from 'payload'
-import * as z from 'zod/v4'
+import * as z from 'zod'
 
 type SubmittedValues = ReturnType<typeof getSubmittedValues>
 
@@ -55,7 +54,7 @@ function recoverableError(
   return { formKey: crypto.randomUUID(), values, ...extras }
 }
 
-export type CareerApplicationState = {
+type CareerApplicationState = {
   errorMessage?: string
   fieldErrors?: Record<string, string>
   formKey?: string
@@ -198,6 +197,5 @@ export async function submitCareerApplication(
     })
   }
 
-  revalidatePath('/careers')
   return { successMessage: 'Application submitted successfully.' }
 }

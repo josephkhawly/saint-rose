@@ -20,7 +20,7 @@ export const IntroText = ({
 
   const textColumn = (
     <div className="w-full md:w-7/12">
-      <h1 className="font-caslon text-xl uppercase">{title}</h1>
+      <h1 className="text-xl uppercase">{title}</h1>
       <p className="max-w-2xl text-xl md:text-3xl text-pretty mt-4">{introText}</p>
     </div>
   )

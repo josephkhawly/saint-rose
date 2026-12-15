@@ -1,12 +1,12 @@
-import Header from '@/components/Header/Component'
-import Footer from '@/components/Footer'
+import { Header } from '@/components/Header/Component'
+import { Footer } from '@/components/Footer'
 import './assets/css/app.css'
 import Script from 'next/script'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from "@vercel/analytics/next"
 import localFont from 'next/font/local'
-import SmoothScroll from '@/components/SmoothScroll'
+import { SmoothScroll } from '@/components/SmoothScroll'
 
 const fautive = localFont({
   src: './assets/fonts/Fautive-Regular.woff2',
@@ -43,7 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
       </body>
       <GoogleAnalytics gaId='G-3TW48CC0PF' />
-      {/* Booking Widget */}
       <Script
         id='boulevard-script'
         dangerouslySetInnerHTML={{

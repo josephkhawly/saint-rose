@@ -3,9 +3,9 @@ import { getClientSideURL } from '@/utils/getURL'
 import { RefreshRouteOnSave as PayloadLivePreview } from '@payloadcms/live-preview-react'
 import * as Sentry from '@sentry/nextjs'
 import { useRouter } from 'next/navigation'
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 
-export const LivePreviewListener: React.FC = () => {
+export function LivePreviewListener() {
   const router = useRouter()
 
   useEffect(() => {
