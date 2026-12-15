@@ -4,7 +4,7 @@ import type { ImageAndTextColumnBlock } from '@/payload-types'
 
 type ImageAndTextColumnProps = ImageAndTextColumnBlock
 
-export async function ImageAndTextColumn({
+export function ImageAndTextColumn({
   title,
   link,
   linkLabel,

@@ -1,8 +1,7 @@
 import type { Page } from '@/payload-types'
-import Quotes from '@/blocks/Quotes/Component'
+import { Quotes } from '@/blocks/Quotes/Component'
 import { RichTextComponent } from './RichText/Component'
 import { BannerWithText } from './BannerWithText/Component'
-import { Video } from './Video/Component'
 import { ServiceGrid } from './Services/Component'
 import { TeamGrid } from './TeamGrid/Component'
 import { Gallery } from './Gallery/Component'
@@ -16,7 +15,6 @@ const blockComponents = {
   quotes: Quotes,
   richText: RichTextComponent,
   bannerWithText: BannerWithText,
-  video: Video,
   services: ServiceGrid,
   team: TeamGrid,
   gallery: Gallery,
@@ -42,17 +40,14 @@ export const RenderBlocks: React.FC<{
             const Block = blockComponents[
               blockType as keyof typeof blockComponents
             ] as React.ComponentType<Record<string, unknown>>
-            if (Block) {
-              const isLcpCandidate = index === 0 && blockType === 'bannerWithText'
-              return (
-                <Block
-                  key={block.id}
-                  {...block}
-                  disableInnerContainer
-                  {...(isLcpCandidate ? { isLcpCandidate: true } : {})}
-                />
-              )
-            }
+            const isLcpCandidate = index === 0 && blockType === 'bannerWithText'
+            return (
+              <Block
+                key={block.id}
+                {...block}
+                {...(isLcpCandidate ? { isLcpCandidate: true } : {})}
+              />
+            )
           }
           return null
         })}

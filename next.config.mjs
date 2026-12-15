@@ -30,9 +30,6 @@ const nextConfig = {
       {
         pathname: '/api/media/**',
       },
-      {
-        pathname: '/images/gallery/**',
-      },
     ],
     minimumCacheTTL: 2678400, // 31 days
   },
@@ -76,11 +73,7 @@ const nextConfig = {
 export default withSentryConfig(withBotId(withPayload(nextConfig)), {
   org: 'josephs-clients',
   project: 'saint-rose',
-  // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
-  // Upload a larger set of source maps for prettier stack traces (increases build time)
   widenClientFileUpload: true,
-  // Route browser requests to Sentry through a Next.js rewrite to avoid ad blockers.
-  // This can increase your server load as well as your hosting bill.
   tunnelRoute: '/monitoring',
 })
