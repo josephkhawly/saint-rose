@@ -9,10 +9,20 @@ const generateTitle: GenerateTitle<BlogPost | Page> = ({ doc }) => {
   return doc?.title ? `${doc.title} | Saint Rose` : 'Saint Rose'
 }
 
-const generateURL: GenerateURL<BlogPost | Page> = ({ doc }) => {
+const generateURL: GenerateURL<BlogPost | Page> = ({ collectionSlug, doc }) => {
   const url = getServerSideURL()
 
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  if (!doc?.slug) return url
+
+  if (collectionSlug === 'blog-posts') {
+    return `${url}/blog/${doc.slug}`
+  }
+
+  if (doc.slug === 'home') {
+    return url
+  }
+
+  return `${url}/${doc.slug}`
 }
 
 export const plugins: Plugin[] = [
