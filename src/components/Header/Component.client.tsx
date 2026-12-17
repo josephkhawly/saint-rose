@@ -22,7 +22,7 @@ const hoverAccentClass = {
 function resolveCmsLinkHref(link: CmsLink) {
   const { type, reference, url } = link
   if (type === 'reference' && typeof reference?.value === 'object' && reference.value.slug) {
-    return `${reference.relationTo !== 'pages' ? `/${reference.relationTo}` : ''}/${reference.value.slug}`
+    return `/${reference.value.slug}`
   }
   return url ?? null
 }
@@ -71,19 +71,20 @@ function HeaderToolbar({
 }) {
   const bookClass = overlay
     ? 'small-caps text-saint transition-colors'
-    : 'uppercase transition-all duration-300 font-caslon text-black'
+    : 'uppercase transition-all duration-300 text-black'
   const logoClass = overlay ? 'text-saint' : 'text-black transition-colors duration-300'
   const menuButtonClass = overlay ? 'text-saint' : 'duration-300 text-black'
 
   return (
     <div className='flex items-center justify-between p-6 lg:py-8 lg:px-12'>
-      <a
+      <button
+        type='button'
         onClick={() => window.blvd.openBookingWidget()}
         className={`cursor-pointer text-xs hover:text-rose sm:text-sm ${bookClass}`}
       >
         <span className='hidden sm:inline'>Book Now</span>
         <span className='sm:hidden'>Book</span>
-      </a>
+      </button>
 
       <Link
         href='/'
@@ -96,16 +97,16 @@ function HeaderToolbar({
       <button
         type='button'
         onClick={onToggleMenu}
-        className={`group flex cursor-pointer items-center gap-3 transition-colors hover:text-rose ${menuButtonClass}`}
+        className={`flex cursor-pointer items-center transition-colors hover:text-rose ${menuButtonClass}`}
         aria-label={overlay ? 'Close menu' : 'Open menu'}
       >
-        <span className='font-caslon text-xs uppercase'>{menuLabel}</span>
+        <span className='text-xs uppercase'>{menuLabel}</span>
       </button>
     </div>
   )
 }
 
-export default function HeaderClient({ data }: { data: Header }) {
+export function HeaderClient({ data }: { data: Header }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 

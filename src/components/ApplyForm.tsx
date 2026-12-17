@@ -125,7 +125,7 @@ function CheckboxGroup({
   )
 }
 
-export default function ApplyForm() {
+export function ApplyForm() {
   const [state, formAction, pending] = useActionState(submitCareerApplication, undefined)
   const fieldErrors = state?.fieldErrors || {}
   const values = state?.values
@@ -133,7 +133,7 @@ export default function ApplyForm() {
   if (state?.successMessage) {
     return (
       <div className='max-w-7xl px-6 pb-24 md:pb-32' role='status' aria-live='polite'>
-        <p className='font-caslon text-xl uppercase'>Thank you</p>
+        <p className='text-xl uppercase'>Thank you</p>
         <p className='mt-4 max-w-2xl text-pretty text-xl md:text-3xl'>{state.successMessage}</p>
         <p className='mt-6 max-w-2xl text-base md:text-lg'>
           We&apos;ve received your application and will be in touch if there&apos;s a fit. If you have
@@ -269,7 +269,6 @@ export default function ApplyForm() {
         <div className='mt-16 max-w-3/4 pt-8 md:mt-24'>
           <button
             className='inline-flex h-12 w-37.5 cursor-pointer items-center justify-center bg-deep-rose text-sm uppercase text-white transition-colors duration-300 hover:bg-deep-rose disabled:cursor-not-allowed disabled:opacity-50'
-            id='submit-button'
             type='submit'
             disabled={pending}
           >

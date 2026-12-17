@@ -145,14 +145,3 @@
 :root {
   --black: #000000;
 }
-
-.content {
-  z-index: 10;
-  padding-top: 200px;
-  margin-bottom: 340px;
-
-  @media all and (max-width: 989px) {
-    padding-top: 100px;
-    margin-bottom: 100px;
-  }
-}

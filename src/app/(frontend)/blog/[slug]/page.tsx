@@ -53,28 +53,26 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   return (
     <div className={styles['blog-post']}>
       {draft && <LivePreviewListener />}
-      <div className={styles.content}>
-        <div className={styles['content-header']}>
-          {blogPost.headerImage && typeof blogPost.headerImage !== 'number' && (
-            <div className={styles['featured-image-container']}>
-              <Image
-                src={blogPost.headerImage.url}
-                alt={blogPost.headerImage?.alt || ''}
-                fill
-                loading='eager'
-                sizes='(max-width: 989px) calc(100vw - 3rem), calc(100vw - 21rem)'
-              />
-            </div>
-          )}
-        </div>
-        <div className={styles['content-body']}>
-          <div className={styles['post-title']}>{blogPost.title}</div>
-          <RichText
-            data={blogPost.content}
-            className={styles['rich-text']}
-            converters={jsxConverters}
-          />
-        </div>
+      <div className={styles['content-header']}>
+        {blogPost.headerImage && typeof blogPost.headerImage !== 'number' && (
+          <div className={styles['featured-image-container']}>
+            <Image
+              src={blogPost.headerImage.url}
+              alt={blogPost.headerImage?.alt || ''}
+              fill
+              loading='eager'
+              sizes='(max-width: 989px) calc(100vw - 3rem), calc(100vw - 21rem)'
+            />
+          </div>
+        )}
+      </div>
+      <div className={styles['content-body']}>
+        <div className={styles['post-title']}>{blogPost.title}</div>
+        <RichText
+          data={blogPost.content}
+          className={styles['rich-text']}
+          converters={jsxConverters}
+        />
       </div>
     </div>
   )
