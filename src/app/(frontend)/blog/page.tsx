@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 type BlogListItem = Awaited<ReturnType<typeof getBlogList>>[number]
 
-async function BlogPostCard({
+function BlogPostCard({
   blogItem,
   index,
 }: {
@@ -50,10 +50,6 @@ async function BlogPostCard({
 
 export default async function Blog() {
   const blogItems = await getBlogList()
-
-  if (!blogItems) {
-    return <div>Failed to load blog posts.</div>
-  }
 
   return (
     <article className='px-6 py-32 md:py-40 md:pl-12 md:pr-[18vw] lg:pl-20 lg:pr-[28vw] xl:pl-24 xl:pr-[32vw]'>
