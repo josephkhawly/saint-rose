@@ -21,7 +21,7 @@ export const Services: Block = {
       },
       admin: {
         description:
-          'Optional downloadable service menus (e.g. Esthetics PDF) rendered in the same two-column layout.',
+          'Optional downloadable service menus rendered in the same two-column layout.',
       },
       fields: [
         {
@@ -30,7 +30,7 @@ export const Services: Block = {
           type: 'text',
           required: true,
           admin: {
-            description: 'Shown in the left column (e.g. Esthetics).',
+            description: 'Shown in the left column.',
           },
         },
         {
@@ -39,7 +39,7 @@ export const Services: Block = {
           type: 'text',
           required: true,
           admin: {
-            description: 'Shown in the right column (e.g. Inject & Glow Service Menu).',
+            description: 'Shown in the right column.',
           },
         },
         {

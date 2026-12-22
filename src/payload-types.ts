@@ -382,16 +382,16 @@ export interface BannerWithTextBlock {
 export interface ServicesBlock {
   disclaimer?: string | null;
   /**
-   * Optional downloadable service menus (e.g. Esthetics PDF) rendered in the same two-column layout.
+   * Optional downloadable service menus rendered in the same two-column layout.
    */
   linkedMenus?:
     | {
         /**
-         * Shown in the left column (e.g. Esthetics).
+         * Shown in the left column.
          */
         category: string;
         /**
-         * Shown in the right column (e.g. Inject & Glow Service Menu).
+         * Shown in the right column.
          */
         title: string;
         /**
