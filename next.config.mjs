@@ -5,7 +5,7 @@ import { withSentryConfig } from '@sentry/nextjs/config'
 
 const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : undefined || process.env.NEXT_PUBLIC_SERVER_URL || 'http://saint-rose.localhost:1355'
+  : process.env.NEXT_PUBLIC_SERVER_URL || 'http://saint-rose.localhost:1355' // pragma: allowlist secret
 
 const nextConfig = {
   images: {
@@ -25,6 +25,10 @@ const nextConfig = {
         pathname: '/f/*',
         protocol: 'https',
       },
+      {
+        hostname: '*.public.blob.vercel-storage.com',
+        protocol: 'https',
+      },
     ],
     localPatterns: [
       {
@@ -42,8 +46,6 @@ const nextConfig = {
     },
   },
   async redirects() {
-    // Redirects for links in linkin.bio
-    // We can remove these redirects once it's been updated
     return [
       {
         source: '/meet-the-team',
