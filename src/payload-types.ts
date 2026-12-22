@@ -381,6 +381,28 @@ export interface BannerWithTextBlock {
  */
 export interface ServicesBlock {
   disclaimer?: string | null;
+  /**
+   * Optional downloadable service menus rendered in the same two-column layout.
+   */
+  linkedMenus?:
+    | {
+        /**
+         * Shown in the left column.
+         */
+        category: string;
+        /**
+         * Shown in the right column.
+         */
+        title: string;
+        /**
+         * Optional summary or booking details.
+         */
+        description?: string | null;
+        file: number | Media;
+        linkLabel?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'services';
@@ -838,6 +860,16 @@ export interface BannerWithTextBlockSelect<T extends boolean = true> {
  */
 export interface ServicesBlockSelect<T extends boolean = true> {
   disclaimer?: T;
+  linkedMenus?:
+    | T
+    | {
+        category?: T;
+        title?: T;
+        description?: T;
+        file?: T;
+        linkLabel?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
