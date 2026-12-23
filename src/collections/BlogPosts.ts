@@ -1,6 +1,7 @@
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
 import { slugField } from '@/fields/slug'
+import { populatePublishedAt } from '@/hooks/populatePublishedAt'
 import { revalidateDelete, revalidatePost } from '@/hooks/revalidatePost'
 import { generatePreviewPath } from '@/lib/generatePreviewPath'
 import {
@@ -57,16 +58,6 @@ export const BlogPosts: CollectionConfig = {
         },
         position: 'sidebar',
       },
-      hooks: {
-        beforeChange: [
-          ({ siblingData, value }) => {
-            if (siblingData._status === 'published' && !value) {
-              return new Date()
-            }
-            return value
-          },
-        ],
-      },
     },
     {
       name: 'featured',
@@ -104,6 +95,7 @@ export const BlogPosts: CollectionConfig = {
   ],
   hooks: {
     afterChange: [revalidatePost],
+    beforeChange: [populatePublishedAt],
     afterDelete: [revalidateDelete],
   },
   versions: {
