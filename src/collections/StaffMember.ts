@@ -11,11 +11,6 @@ export const StaffMember: CollectionConfig = {
   orderable: true,
   fields: [
     {
-      type: 'row',
-      fields: [
-      ],
-    },
-    {
       name: 'name',
       type: 'text',
       required: true,
@@ -64,5 +59,6 @@ export const StaffMember: CollectionConfig = {
   ],
   hooks: {
     afterChange: [revalidateStaff],
+    afterDelete: [revalidateStaff],
   },
 }

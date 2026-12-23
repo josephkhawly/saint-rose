@@ -84,11 +84,16 @@ export const getBlogList = cache(async () => {
 })
 
 export const getBlogMetadata = cache(async ({ slug }: { slug: string }) => {
+  const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config })
   const blogPost = await payload.find({
     collection: 'blog-posts',
+    limit: 1,
+    overrideAccess: draft,
+    pagination: false,
+    depth: 0,
+    draft,
     where: { slug: { equals: slug } },
-    depth: 1,
     select: {
       title: true,
       slug: true,
