@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 import { Header } from '@/components/Header/Component'
 import { Footer } from '@/components/Footer'
 import './assets/css/app.css'
@@ -7,6 +9,11 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from "@vercel/analytics/next"
 import localFont from 'next/font/local'
 import { SmoothScroll } from '@/components/SmoothScroll'
+import { getServerSideURL } from '@/utils/getURL'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(getServerSideURL()),
+}
 
 const fautive = localFont({
   src: './assets/fonts/Fautive-Regular.woff2',

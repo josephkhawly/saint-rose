@@ -28,7 +28,7 @@ export async function generateStaticParams() {
   const blogPosts = await payload.find({
     collection: 'blog-posts',
     limit: 1000,
-    depth: 1,
+    depth: 0,
     draft: false,
     pagination: false,
     select: {

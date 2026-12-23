@@ -1,19 +1,8 @@
 'use client'
 
 import { useActionState, useState } from 'react'
-import { submitCareerApplication } from '../app/(frontend)/actions'
-
-const positionOptions = ['Salon Coordinator', 'Stylist', 'Apprentice']
-const licenseOptions = ['Yes', 'No']
-const questionMaxLength = 800
-const questions = [
-  { label: 'What do you know about Saint Rose?', name: 'question1' },
-  { label: 'What are you looking for in a salon?', name: 'question2' },
-  { label: 'Give us an example of exceptional customer service.', name: 'question3' },
-  { label: 'How do you want to improve yourself in the next year?', name: 'question4' },
-  { label: 'Who has impacted you the most in your career and how?', name: 'question5' },
-  { label: 'Is there anything else you would like us to know?', name: 'question6' },
-]
+import { submitCareerApplication } from '@/app/(frontend)/actions'
+import { licenseOptions, positionOptions, questionMaxLength, questions } from '@/lib/careers'
 
 const inputClasses =
   'mt-3 block w-full h-12 border border-black/80 bg-transparent px-3.5 text-lg focus:border-deep-rose focus:outline-none transition-colors'
@@ -99,7 +88,7 @@ function CheckboxGroup({
   defaultValue?: string
   label: string
   name: string
-  options: string[]
+  options: readonly string[]
   error?: string
 }) {
   return (
