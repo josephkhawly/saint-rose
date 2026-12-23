@@ -30,7 +30,7 @@ export function ImageAndTextColumn({
 
       {link && (
         <div className='mt-6'>
-          <a href={link} className='small-caps text-link text-sm font-marist'>
+          <a href={link} className='small-caps text-sm font-marist'>
             {linkLabel || 'Read More'}
           </a>
         </div>

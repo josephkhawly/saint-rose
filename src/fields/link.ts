@@ -1,10 +1,6 @@
 import type { Field, GroupField } from 'payload'
 
-import deepMerge from '@/utils/deepMerge'
-
-type LinkType = (options?: { overrides?: Partial<GroupField> }) => Field
-
-export const link: LinkType = ({ overrides = {} } = {}) => {
+export const link = (): Field => {
   const linkResult: GroupField = {
     name: 'link',
     type: 'group',
@@ -88,5 +84,5 @@ export const link: LinkType = ({ overrides = {} } = {}) => {
     ],
   })
 
-  return deepMerge(linkResult, overrides)
+  return linkResult
 }
