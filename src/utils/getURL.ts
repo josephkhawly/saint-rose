@@ -12,7 +12,7 @@ export const getServerSideURL = () => {
   }
 
   if (!url) {
-    url = 'http://saint-rose.localhost:1355'
+    url = 'http://saint-rose.localhost:1355' // pragma: allowlist secret
   }
 
   return url

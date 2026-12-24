@@ -63,7 +63,7 @@ export function Steps({ accentColor = 'rose', steps }: StepsProps) {
                   </p>
                   {step.link && (
                     <div className='mt-6'>
-                      <a href={step.link} className='small-caps text-link text-sm font-marist'>
+                      <a href={step.link} className='small-caps text-sm font-marist'>
                         {step.linkLabel || 'Learn More'}
                       </a>
                     </div>

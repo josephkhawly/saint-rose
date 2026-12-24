@@ -4,13 +4,11 @@ import { revalidateTag } from 'next/cache'
 
 export const revalidateServices: CollectionAfterChangeHook & CollectionAfterDeleteHook = ({
   doc,
-  req: { payload, context },
+  req: { payload },
 }) => {
-  if (!context.disableRevalidate) {
-    payload.logger.info(`Revalidating services`)
+  payload.logger.info(`Revalidating services`)
 
-    revalidateTag('services', 'max')
-  }
+  revalidateTag('services', 'max')
 
   return doc
 }

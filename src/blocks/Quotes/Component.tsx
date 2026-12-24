@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import type { QuotesBlock } from '@/payload-types'
 import { toRoman } from '@/lib/toRoman'
+import { useState } from 'react'
 
-export const Quotes = ({ quotes }) => {
+export const Quotes = ({ quotes }: QuotesBlock) => {
   const [current, setCurrent] = useState(0)
 
   const handleNext = () => {

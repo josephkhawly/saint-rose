@@ -4,13 +4,11 @@ import { revalidateTag } from 'next/cache'
 
 export const revalidateStaff: CollectionAfterChangeHook & CollectionAfterDeleteHook = ({
   doc,
-  req: { payload, context },
+  req: { payload },
 }) => {
-  if (!context.disableRevalidate) {
-    payload.logger.info(`Revalidating staff`)
+  payload.logger.info(`Revalidating staff`)
 
-    revalidateTag('staff', 'max')
-  }
+  revalidateTag('staff', 'max')
 
   return doc
 }

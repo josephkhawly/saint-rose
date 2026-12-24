@@ -38,7 +38,7 @@ export function Visit({
                 href={mapLink}
                 target='_blank'
                 rel='noreferrer'
-                className='small-caps text-link text-sm font-marist'
+                className='small-caps text-sm font-marist'
               >
                 Get Directions
               </a>

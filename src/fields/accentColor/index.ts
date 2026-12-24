@@ -23,4 +23,4 @@ export const accentColorField: AccentColorField = (overrides = {}) =>
     overrides,
   )
 
-export { ACCENT_COLOR_OPTIONS, ACCENT_COLORS, type AccentColor } from './colors'
+export type { AccentColor } from './colors'

@@ -8,8 +8,7 @@ export const Media: CollectionConfig = {
   },
   hooks: {
     beforeChange: [
-      async ({ req, data, context }) => {
-        if (context?.skipBlurHook) return data
+      async ({ req, data }) => {
         if (!req.file?.data) return data
 
         if (!req.file.mimetype?.startsWith('image/') || req.file.mimetype === 'image/svg+xml') {
