@@ -5,6 +5,14 @@ import { checkBotId } from 'botid/server'
 import { getPayload } from 'payload'
 import * as z from 'zod'
 
+import {
+  licenseOptions,
+  positionOptions,
+  questionMaxLength,
+  questions,
+  type QuestionName,
+} from '@/lib/careers'
+
 type SubmittedValues = ReturnType<typeof getSubmittedValues>
 
 function getSubmittedValues(formData: FormData) {
@@ -12,6 +20,10 @@ function getSubmittedValues(formData: FormData) {
     const value = formData.get(key)
     return typeof value === 'string' ? value : ''
   }
+
+  const questionValues = Object.fromEntries(
+    questions.map(({ name }) => [name, get(name)]),
+  ) as Record<QuestionName, string>
 
   return {
     address: get('address'),
@@ -22,13 +34,8 @@ function getSubmittedValues(formData: FormData) {
     license: get('license'),
     phone: get('phone'),
     position: get('position'),
-    question1: get('question1'),
-    question2: get('question2'),
-    question3: get('question3'),
-    question4: get('question4'),
-    question5: get('question5'),
-    question6: get('question6'),
     startDate: get('startDate'),
+    ...questionValues,
   }
 }
 
@@ -83,18 +90,18 @@ export async function submitCareerApplication(
     address: z.string().min(1, 'Address is required'),
     startDate: z.string().min(1, 'Start date is required'),
     instagramHandle: z.string().optional(),
-    license: z.enum(['Yes', 'No'], {
+    license: z.enum(licenseOptions, {
       error: 'Please select an option',
     }),
-    position: z.enum(['Salon Coordinator', 'Stylist', 'Apprentice'], {
+    position: z.enum(positionOptions, {
       error: 'Please select an option',
     }),
-    question1: z.string().max(800, 'Response must be 800 characters or less').optional(),
-    question2: z.string().max(800, 'Response must be 800 characters or less').optional(),
-    question3: z.string().max(800, 'Response must be 800 characters or less').optional(),
-    question4: z.string().max(800, 'Response must be 800 characters or less').optional(),
-    question5: z.string().max(800, 'Response must be 800 characters or less').optional(),
-    question6: z.string().max(800, 'Response must be 800 characters or less').optional(),
+    ...Object.fromEntries(
+      questions.map(({ name }) => [
+        name,
+        z.string().max(questionMaxLength, 'Response must be 800 characters or less').optional(),
+      ]),
+    ),
     resumeFile: z
       .file()
       .max(1024 * 1024 * 4, 'File must be less than 4MB')
@@ -135,14 +142,15 @@ export async function submitCareerApplication(
     instagramHandle,
     license,
     position,
-    question1,
-    question2,
-    question3,
-    question4,
-    question5,
-    question6,
     resumeFile,
   } = result.data
+
+  const questionRows = questions
+    .map(
+      ({ label, name }) =>
+        `<strong>${label}:</strong> ${escapeHtml(values[name])}`,
+    )
+    .join('\n      <br />\n      ')
 
   try {
     const payload = await getPayload({ config })
@@ -170,17 +178,7 @@ export async function submitCareerApplication(
       <br />
       <strong>Do you have a valid Texas Cosmetology License?:</strong> ${escapeHtml(license)}
       <br />
-      <strong>What do you know about Saint Rose?:</strong> ${escapeHtml(question1 ?? '')}
-      <br />
-      <strong>What are you looking for in a salon?:</strong> ${escapeHtml(question2 ?? '')}
-      <br />
-      <strong>Give us an example of exceptional customer service.:</strong> ${escapeHtml(question3 ?? '')}
-      <br />
-      <strong>How do you want to improve yourself in the next year?:</strong> ${escapeHtml(question4 ?? '')}
-      <br />
-      <strong>Who has impacted you the most in your career and how?:</strong> ${escapeHtml(question5 ?? '')}
-      <br />
-      <strong>Is there anything else you would like us to know?:</strong> ${escapeHtml(question6 ?? '')}
+      ${questionRows}
       <br />
       `,
       attachments: [

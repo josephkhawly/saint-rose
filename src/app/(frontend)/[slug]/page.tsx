@@ -1,16 +1,10 @@
 import type { Metadata } from 'next'
 
 import config from '@payload-config'
-import * as Sentry from '@sentry/nextjs'
-import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
-import { draftMode } from 'next/headers'
+import { getPayload } from 'payload'
+import { permanentRedirect } from 'next/navigation'
 
-import { RenderBlocks } from '@/blocks/RenderBlocks'
-import { LivePreviewListener } from '@/components/LivePreviewListener'
-import { queryPageBySlug } from '@/lib/helpers'
-import { IntroText } from '@/components/IntroText'
-import { generateMeta } from '@/utils/generateMeta'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { generatePageMetadata, PageBySlug } from '../pageBySlug'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config })
@@ -37,57 +31,25 @@ export async function generateStaticParams() {
 }
 
 type Args = {
-  params?: Promise<{
-    slug?: string
+  params: Promise<{
+    slug: string
   }>
 }
 
 export default async function Page({ params }: Args) {
-  const { isEnabled: draft } = await draftMode()
-  Sentry.setTag('draftMode', draft)
-  const { slug: requestedSlug } = (await params) ?? {}
-  if (requestedSlug === 'home') {
+  const { slug } = await params
+  if (slug === 'home') {
     permanentRedirect('/')
   }
-  const slug = requestedSlug ?? 'home'
 
-  const page: RequiredDataFromCollectionSlug<'pages'> | null = await queryPageBySlug({
-    slug,
-  })
-
-  if (!page) {
-    return notFound()
-  }
-
-  const { layout, title, introText, introImage, imagePosition } = page
-
-  return (
-    <article>
-      {draft && <LivePreviewListener />}
-
-      {introText && (
-        <IntroText
-          title={title}
-          introText={introText}
-          introImage={introImage}
-          imagePosition={imagePosition}
-        />
-      )}
-
-      <RenderBlocks blocks={layout} />
-    </article>
-  )
+  return <PageBySlug slug={slug} />
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
-  const { slug = 'home' } = (await params) ?? {}
-  const page = await queryPageBySlug({
-    slug,
-  })
-
-  if (!page) {
-    return notFound()
+  const { slug } = await params
+  if (slug === 'home') {
+    permanentRedirect('/')
   }
 
-  return generateMeta({ doc: page })
+  return generatePageMetadata(slug)
 }

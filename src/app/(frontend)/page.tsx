@@ -1,4 +1,9 @@
-import PageTemplate, { generateMetadata } from './[slug]/page'
+import { generatePageMetadata, PageBySlug } from './pageBySlug'
 
-export default PageTemplate
-export { generateMetadata }
+export function generateMetadata() {
+  return generatePageMetadata('home')
+}
+
+export default function HomePage() {
+  return <PageBySlug slug='home' />
+}
