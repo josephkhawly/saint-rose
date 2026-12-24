@@ -10,6 +10,8 @@ export async function getServices() {
   const payload = await getPayload({ config })
   const services = await payload.find({
     collection: 'service-menu',
+    pagination: false,
+    sort: '_order',
     select: {
       title: true,
       services: true,
@@ -24,6 +26,8 @@ export async function getStaff() {
   const payload = await getPayload({ config })
   const staff = await payload.find({
     collection: 'staff-member',
+    pagination: false,
+    sort: '_order',
   })
   return staff.docs
 }
